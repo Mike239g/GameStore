@@ -5,7 +5,7 @@ namespace GameStore.Api.Dtos;
 // a shared agreement about how data will be transfered and used
 public record CreateGameDto(
     [Required][StringLength(50)] string Name,
-    [Required][StringLength(20)] string Genre,
+    [Range(1, 50)] int GenreId,
     [Required][Range(1, 100)] float Price,
-    [Required] DateOnly Date
+    [Required] DateOnly ReleaseDate
 );

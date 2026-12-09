@@ -15,6 +15,14 @@ public static class DataExtensions
     public static void AddGameStoreDb(this WebApplicationBuilder builder)
     {
         var connString = builder.Configuration.GetConnectionString("GameStore");
+
+        // DbContext is scoped for the following reasons
+        // 1. A new instance of DbContext is created per request
+        // 2. DB connections are a limited and expensive resource
+        // 3. DbContext is not thread-safe. That's why having a single instance wouldn't work
+        // 4. Easier to manage transactions and ensure data consistency
+        // 5. Reusing a single DbContext instance can lead to increased memory usage
+        
         builder.Services.AddSqlite<GameStoreContext>(
             connString,
             optionsAction: options => options.UseSeeding((context, _) =>
