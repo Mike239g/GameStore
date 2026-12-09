@@ -10,7 +10,7 @@ POST http://localhost:5067/games
 Content-Type: application/json
 
 {
-    "name" : "Street Fighter II",
+    "name" : "Street Fighter II Turbo",
     "genreId" : 1,
     "Price" : 9.99,
     "ReleaseDate" : "1991-02-01"
@@ -30,7 +30,7 @@ Content-Type: application/json
   }
 
 ### 
-DELETE http://localhost:5067/games/2
+DELETE http://localhost:5067/games/3
 
 ###
 

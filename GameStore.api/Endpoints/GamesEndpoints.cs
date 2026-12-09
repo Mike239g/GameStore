@@ -9,26 +9,6 @@ using Microsoft.VisualBasic;
 public static class GameEndpoints
 {
     const string GetGameEndpointName = "GetGame";
-    private static readonly List<GameSummaryDto> games = [
-    new (
-        1, 
-        "Street Fighter II", 
-        "Fighting", 
-        19.99f,
-        new DateOnly(1992, 7, 15)),
-    new (
-        2, 
-        "Final Fantasy VII Rebirth", 
-        "RPG", 
-        69.99f,
-        new DateOnly(2024, 2, 29)),
-    new (
-        3, 
-        "Astro Bot", 
-        "Platformer", 
-        59.99f,
-        new DateOnly(2024, 9, 6))
-    ];
 
     public static void MapGamesEndpoints(this WebApplication app)
     {
@@ -113,17 +93,19 @@ public static class GameEndpoints
 
         // DELETE /games/{id}
 
-        group.MapDelete("/{id}", (int id) =>
+        group.MapDelete("/{id}", async (int id, GameStoreContext dbContext) =>
         {
-            games.RemoveAll(games => games.Id == id);
-
+            await dbContext.Games.
+            Where(game => game.Id == id)
+            .ExecuteDeleteAsync();
+            
             return Results.NoContent();
         });
 
         // DELETE all games
-        group.MapDelete("/", () => 
+        group.MapDelete("/", async (GameStoreContext dbContext) => 
         {
-            games.Clear();
+            await dbContext.Games.ExecuteDeleteAsync();
             return Results.NoContent();
         });
 
