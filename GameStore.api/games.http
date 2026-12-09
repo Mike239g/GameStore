@@ -19,14 +19,14 @@ Content-Type: application/json
 
 ###
 
-PUT http://localhost:5067/games/5
+PUT http://localhost:5067/games/2
 Content-Type: application/json
 
 {
-    "name": "Street Fighter II Turbo",
-    "genre": "Fighting",
-    "price": 9.99,
-    "releaseDate": "1992-07-15"
+    "name" : "Street Fighter II Turbo",
+    "genreId" : 1,
+    "Price" : 19.99,
+    "ReleaseDate" : "1991-02-01"
   }
 
 ### 
