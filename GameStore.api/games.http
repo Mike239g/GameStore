@@ -35,3 +35,7 @@ DELETE http://localhost:5067/games/3
 ###
 
 DELETE http://localhost:5067/games/
+
+###
+
+GET http://localhost:5067/genres
